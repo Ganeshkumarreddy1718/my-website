@@ -287,7 +287,8 @@ dd { margin-top: 0.25rem; color: var(--soft-text); }
   line-height: 1.35;
   letter-spacing: -0.015em;
 }
-.about p:last-child { color: var(--soft-text); }
+.about p:not(.lead) { color: var(--soft-text); }
+.about p + p + p { margin-top: 1.5rem; }
 
 /* CONTACT */
 .contact { background: var(--accent); color: white; }
@@ -314,6 +315,7 @@ dd { margin-top: 0.25rem; color: var(--soft-text); }
   margin-top: clamp(4rem, 9vw, 8rem);
   font-size: 1rem;
 }
+.foot-links { display: flex; gap: 1.5rem; }
 
 /* PHONES */
 @media (max-width: 760px) {
