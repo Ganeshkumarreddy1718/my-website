@@ -36,6 +36,7 @@
       <a class="mark" href="#main" aria-label="Ganesh, top of page">G</a>
       <nav aria-label="Main">
         <a href="#about">About</a>
+        <a href="#journey" aria-label="Learning Journey"><span class="long">Learning </span>Journey</a>
         <a class="wide-only" href="#demo-title">Demo</a>
         <a href="#services">Services</a>
         <a href="#contact">Contact</a>
@@ -141,6 +142,92 @@
       </figure>
     </div>
   </section>
+
+  <!-- MY LEARNING JOURNEY: the milestones are listed in the script just below -->
+  <section id="journey" class="journey" aria-labelledby="journey-title">
+    <div class="wrap">
+      <h2 id="journey-title" class="big">My learning <b>journey</b></h2>
+      <p class="journey-sub">From a curious beginner to a future engineer — one milestone at a time.</p>
+      <div class="timeline" id="timeline">
+        <div class="track" aria-hidden="true"><div class="fill"></div></div>
+        <ol id="milestones"></ol>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* EDIT YOUR MILESTONES HERE.
+       To add one: copy a block from { to }, paste it where you want it, and change the words.
+       status:  "completed", "current" or "upcoming"
+       icon:    "cap", "code", "cube", "globe", "terminal", "network", "trophy" or "briefcase"
+       topics:  short labels shown when the card is opened. Use [] for none. */
+    const milestones = [
+      {
+        title: "2026 – Beginning My Engineering Journey",
+        status: "completed",
+        icon: "cap",
+        summary: "Started engineering at ISBR College of Engineering.",
+        details: "This is where the journey begins. Everything below builds on it.",
+        topics: []
+      },
+      {
+        title: "C Programming",
+        status: "current",
+        icon: "code",
+        summary: "Learning the building blocks of programming.",
+        details: "What I’m working through:",
+        topics: ["Variables", "Loops", "Arrays", "Functions", "Pointers"]
+      },
+      {
+        title: "Engineering Design",
+        status: "current",
+        icon: "cube",
+        summary: "Exploring how engineers draw and model ideas.",
+        details: "What I’m exploring:",
+        topics: ["Solid Edge", "Engineering drawing", "3D modelling"]
+      },
+      {
+        title: "Web Development",
+        status: "current",
+        icon: "globe",
+        summary: "Building my first personal portfolio website.",
+        details: "It’s the website you’re on now. I’m building it with help from AI coding tools.",
+        topics: ["HTML", "CSS", "GitHub", "AI-assisted coding"]
+      },
+      {
+        title: "Python Programming",
+        status: "upcoming",
+        icon: "terminal",
+        summary: "My next learning goal.",
+        details: "I haven’t started this yet. It’s the next language I want to learn.",
+        topics: ["Python"]
+      },
+      {
+        title: "Artificial Intelligence & Machine Learning",
+        status: "upcoming",
+        icon: "network",
+        summary: "A future learning goal.",
+        details: "I haven’t started this yet. What I want to explore:",
+        topics: ["Machine learning", "AI tools"]
+      },
+      {
+        title: "Projects & Hackathons",
+        status: "upcoming",
+        icon: "trophy",
+        summary: "Future practical learning experiences.",
+        details: "What I want to take part in:",
+        topics: ["Hackathons", "Real-world projects", "Open-source contributions"]
+      },
+      {
+        title: "Internships & Career Development",
+        status: "upcoming",
+        icon: "briefcase",
+        summary: "Future milestones.",
+        details: "Nothing to show here yet. I’ll add each step when it happens.",
+        topics: []
+      }
+    ];
+  </script>
 
   <!-- DEMO: drag the handle to compare the code with the finished design -->
   <section class="demo-section" aria-labelledby="demo-title">
@@ -283,6 +370,65 @@
       const body = `Hi Ganesh,\n\nI need a website for: ${form.get('about')}\n\nFrom,\n${form.get('name')}`;
       location.href = 'mailto:contact@13062009.xyz?subject=' + encodeURIComponent('I need a website') + '&body=' + encodeURIComponent(body);
     });
+
+    // LEARNING JOURNEY: builds the timeline from the milestones list above
+    const icons = {
+      cap: '<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/>',
+      code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+      cube: '<path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>',
+      globe: '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c5 5 5 14 0 19M12 2.5c-5 5-5 14 0 19"/>',
+      terminal: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3M12 15h5"/>',
+      network: '<circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7 7.5l3 3M7 16.500l3-3M14 10.500l3-3M14 13.500l3 3"/>',
+      trophy: '<path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3c0 4 1 6 4 6M17 5h4c0 4-1 6-4 6M12 15v5M8 21h8"/>',
+      briefcase: '<rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V4h8v3M2 13h20M12 12v3"/>'
+    };
+    const statusNames = { completed: 'Completed', current: 'Currently Learning', upcoming: 'Upcoming' };
+    const timeline = document.getElementById('timeline');
+    const list = document.getElementById('milestones');
+
+    list.innerHTML = milestones.map((m, i) => `
+      <li class="stop ${m.status}">
+        <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24">${icons[m.icon] || icons.code}</svg></span>
+        <div class="stop-card">
+          <p class="status">${statusNames[m.status]}</p>
+          <h3><button type="button" aria-expanded="false" aria-controls="stop-${i}">${m.title}</button></h3>
+          <p>${m.summary}</p>
+          <div class="more" id="stop-${i}"><div>
+            <p>${m.details}</p>
+            ${m.topics.length ? `<ul>${m.topics.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
+          </div></div>
+        </div>
+      </li>`).join('');
+
+    // Opens and closes a card
+    list.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', open);
+      button.closest('.stop').classList.toggle('open', open);
+    });
+
+    // Fills the glowing line as the visitor scrolls, and lights each milestone it reaches
+    const stops = [...list.children];
+    let waiting = false;
+    const fillLine = () => {
+      waiting = false;
+      const box = timeline.getBoundingClientRect();
+      const reached = Math.min(Math.max(innerHeight * 0.62 - box.top, 0), box.height);
+      timeline.style.setProperty('--reached', reached + 'px');
+      stops.forEach(stop => stop.classList.toggle('lit', reached > 0 && stop.offsetTop + 28 <= reached));
+    };
+    const askFill = () => { if (!waiting) { waiting = true; requestAnimationFrame(fillLine); } };
+    addEventListener('scroll', askFill, { passive: true });
+    new ResizeObserver(askFill).observe(timeline);
+    addEventListener('resize', askFill);
+
+    // Slides each card in the first time it comes into view
+    const watcher = new IntersectionObserver((entries) => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('seen'); watcher.unobserve(entry.target); }
+    }), { rootMargin: '0px 0px -12% 0px' });
+    stops.forEach(stop => watcher.observe(stop));
   </script>
 </body>
 </html>
