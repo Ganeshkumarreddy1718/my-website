@@ -113,6 +113,7 @@ nav a:hover { color: var(--sky); }
 
 /* The phone stands beside the laptop and overlaps only its frame */
 .devices { position: relative; align-self: end; padding-right: 15%; }
+.caption { margin-bottom: 0.5rem; font-size: 1.25rem; line-height: 1.2; }
 .laptop .screen { aspect-ratio: 16 / 10; border: clamp(5px, 0.7vw, 11px) solid #0b1020; border-bottom-width: clamp(7px, 0.9vw, 14px); border-radius: 0.9rem 0.9rem 0 0; }
 .base { height: clamp(9px, 1.2vw, 18px); margin-inline: -4%; border-radius: 0 0 1.2rem 1.2rem; background: linear-gradient(#d5dae6, #98a1b8); }
 .phone { position: absolute; right: 0; bottom: 0; width: 17%; }
