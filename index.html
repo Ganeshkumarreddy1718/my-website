@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ganesh | Professional websites, Bangalore</title>
   <meta name="description" content="Ganesh designs and builds professional websites in Bangalore for people and small businesses.">
-  <meta name="theme-color" content="#f4f7fc">
+  <meta name="theme-color" content="#1c2a56">
 
   <!-- What people see when your link is shared in a chat or on social media -->
   <meta property="og:title" content="Ganesh | Professional websites, Bangalore">
@@ -16,42 +16,140 @@
   <link rel="canonical" href="https://13062009.xyz/">
 
   <!-- The small icon on the browser tab -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M22 11.5A7.5 7.5 0 1 0 23.5 17H17' fill='none' stroke='white' stroke-width='3.4'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c2a56'/%3E%3Cpath d='M22 11.5A7.5 7.5 0 1 0 23.5 17H17' fill='none' stroke='%239fdcff' stroke-width='3.4'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=Mr+Dafoe&family=Nanum+Pen+Script&family=Sofia+Sans+Extra+Condensed:wght@300..900&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="top wrap">
-    <a class="name" href="#main">Ganesh</a>
-    <nav aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a class="nav-contact" href="#contact">Contact</a>
-    </nav>
-  </header>
+  <!-- TOP: the giant name, with a sample website standing in front of it -->
+  <div class="hero">
+    <svg class="ribbon" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-60 640C260 470 560 150 760-60M-40 760C300 520 700 190 960 220C1180 250 1190 520 1010 760" fill="none" stroke="currentColor" stroke-width="34"/>
+    </svg>
 
-  <main id="main">
+    <header class="top wrap">
+      <a class="mark" href="#main" aria-label="Ganesh, top of page">G</a>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a class="wide-only" href="#demo-title">Demo</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
 
-    <!-- INTRO -->
-    <section class="intro wrap">
-      <h1>I design and build professional websites.</h1>
-      <div class="intro-side">
-        <p>I'm Ganesh, a student at ISBR College of Engineering in Bangalore. I make websites for people and small businesses.</p>
-        <a class="button" href="mailto:contact@13062009.xyz?subject=I%20need%20a%20website">Email me about a website</a>
+    <main id="main" class="hero-main">
+      <h1 class="giant">Ganesh</h1>
+
+      <div class="devices" aria-hidden="true">
+        <div class="laptop">
+          <div class="screen club-page">
+            <svg class="mat" viewBox="0 0 1300 820" preserveAspectRatio="xMidYMid slice"><use href="#mat-lines"/></svg>
+            <p class="club-name">Garden City Raiders</p>
+            <p class="club-title">Hold your breath.</p>
+            <p class="club-row"><span>Open trials, every Saturday.</span><b>Join a trial</b></p>
+          </div>
+          <div class="base"></div>
+        </div>
+        <div class="phone">
+          <div class="screen club-page">
+            <svg class="mat" viewBox="0 0 1300 820" preserveAspectRatio="xMidYMid slice"><use href="#mat-lines"/></svg>
+            <p class="club-name">Garden City Raiders</p>
+            <p class="club-title">Hold your breath.</p>
+            <p class="club-row"><span>Open trials, every Saturday.</span><b>Join a trial</b></p>
+          </div>
+        </div>
       </div>
-    </section>
 
-    <!-- DEMO: drag the handle to compare the code with the finished design -->
-    <section class="demo-section" aria-labelledby="demo-title">
-      <div class="demo" id="demo">
+      <div class="hero-text wrap">
+        <p class="intro">I design and build<br> <em>professional websites</em>.<br> Student at ISBR College of<br> Engineering, Bangalore.</p>
+        <div class="offer">
+          <p>Your website <em>could be next</em></p>
+          <a class="button gold" href="mailto:contact@13062009.xyz?subject=I%20need%20a%20website">Email me</a>
+        </div>
+      </div>
+    </main>
+  </div>
 
-        <div class="code" aria-hidden="true">
-<pre><i>&lt;!-- A kabaddi club's home page --&gt;</i>
+  <!-- EMAIL FORM: opens the visitor’s own email app with the message filled in -->
+  <section class="wrap pair write">
+    <div>
+      <p class="script" aria-hidden="true">websites</p>
+      <h2>Good work deserves <b>a website that looks like it</b></h2>
+    </div>
+    <div>
+      <h3>Tell me what you need</h3>
+      <p>I make websites for people and small businesses. Fill this in and your email app will open with the message ready to send.</p>
+      <form class="card" id="email-form" action="mailto:contact@13062009.xyz" method="post" enctype="text/plain">
+        <label><span>Your name</span><input name="name" autocomplete="name" required></label>
+        <label><span>What is the website for?</span><input name="about" autocomplete="off" required></label>
+        <button class="button blue" type="submit">Write the email</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="wrap about">
+    <h2 class="big">I look at a website the way <b>a <span class="marked">marketer<svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 19C90 7 190 3 296 7C220 9 170 13 140 22C190 17 240 16 284 18"/></svg></span> does</b></h2>
+    <div class="about-text">
+      <div>
+        <p class="lead">I’m from Bangalore, I study at ISBR College of Engineering, and I work in marketing. So I care about how a website looks, and about <b>what it does for the person paying for it</b>.</p>
+        <a class="button sky" href="https://www.linkedin.com/in/ganesh-reddy-00847a423/">Connect on LinkedIn</a>
+      </div>
+      <p>Away from the screen, I like <em>cricket, kabaddi, travel</em> and <em>cooking</em>.</p>
+    </div>
+
+    <div class="tiles">
+      <figure>
+        <svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A cricket ground seen from above">
+          <rect width="300" height="360" fill="#1f6b4a"/>
+          <path d="M0 0H50V360H0ZM100 0H150V360H100ZM200 0H250V360H200Z" fill="#257a55"/>
+          <ellipse cx="150" cy="180" rx="134" ry="164" fill="none" stroke="#fff" stroke-width="3"/>
+          <rect x="78" y="82" width="144" height="196" rx="72" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 8"/>
+          <rect x="132" y="120" width="36" height="120" fill="#d9bd86"/>
+          <path d="M126 134H174M126 226H174M143 126H157M143 234H157" stroke="#fff" stroke-width="3"/>
+          <circle cx="214" cy="118" r="7" fill="#c8202f"/>
+        </svg>
+        <figcaption>Cricket</figcaption>
+      </figure>
+      <figure class="tall">
+        <svg viewBox="0 0 440 480" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Lines of a kabaddi mat seen from above">
+          <rect width="440" height="480" fill="#cc3d0c"/>
+          <rect x="40" y="36" width="360" height="408" fill="#dd5420"/>
+          <g fill="none" stroke="#fff4e6" stroke-width="5"><path d="M40 36H400V444H40ZM40 240H400M84 36V444M356 36V444M84 130H356M84 350H356"/><path d="M84 96H356M84 384H356" stroke-dasharray="14 10"/></g>
+          <g fill="#1c2a56"><circle cx="128" cy="92" r="15"/><circle cx="176" cy="68" r="15"/><circle cx="220" cy="60" r="15"/><circle cx="264" cy="68" r="15"/><circle cx="312" cy="92" r="15"/></g>
+          <path d="M220 300C222 250 190 220 202 170" fill="none" stroke="#fff4e6" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round"/>
+          <circle cx="220" cy="306" r="17" fill="#edc035"/>
+        </svg>
+        <figcaption>Kabaddi</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A route drawn on a map">
+          <rect width="400" height="360" fill="#9fdcff"/>
+          <path d="M-20 260C60 190 120 250 190 190S300 60 420 90V-20H-20Z" fill="#f2ead8"/>
+          <path d="M-20 210C70 150 120 200 180 140S300 20 420 40" fill="none" stroke="#dccfae" stroke-width="3"/>
+          <path d="M-20 160C60 110 110 140 170 90S270 0 420-10" fill="none" stroke="#dccfae" stroke-width="3"/>
+          <path d="M92 168C140 60 190 150 224 108S284 250 300 262" fill="none" stroke="#1c2a56" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+          <circle cx="92" cy="168" r="10" fill="#1c2a56"/>
+          <path d="M300 262C274 228 268 214 268 198A32 32 0 0 1 332 198C332 214 326 228 300 262Z" fill="#cc3d0c"/><circle cx="300" cy="197" r="11" fill="#fff"/>
+        </svg>
+        <figcaption>Travel</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- DEMO: drag the handle to compare the code with the finished design -->
+  <section class="demo-section" aria-labelledby="demo-title">
+    <p class="kicker"><b>See how it works</b> drag the handle</p>
+    <h2 id="demo-title">From code <em>to</em> finished page</h2>
+
+    <div class="demo" id="demo">
+      <div class="code" aria-hidden="true">
+<pre><i>&lt;!-- A kabaddi club’s home page --&gt;</i>
 &lt;<b>section</b> class=<u>"hero"</u>&gt;
   &lt;<b>h2</b>&gt;Hold your breath.&lt;/<b>h2</b>&gt;
   &lt;<b>p</b>&gt;Open trials, every Saturday.&lt;/<b>p</b>&gt;
@@ -63,100 +161,111 @@
   color: <u>#fff4e6</u>;
 }
 <b>.hero h2</b> {
-  font-size: <u>clamp(3rem, 11vw, 10rem)</u>;
-  font-stretch: <u>62%</u>;
+  font-weight: <u>900</u>;
+  line-height: <u>0.8</u>;
   text-transform: <u>uppercase</u>;
 }</pre>
-        </div>
-
-        <div class="design" aria-hidden="true">
-          <!-- Lines of a kabaddi mat, seen from above -->
-          <svg class="mat" viewBox="0 0 1300 1000" preserveAspectRatio="xMidYMid slice">
-            <g fill="none" stroke="currentColor" stroke-width="7">
-              <rect x="60" y="60" width="1180" height="880"/>
-              <path d="M60 150H1240M60 850H1240M650 60V940M310 150V850M990 150V850"/>
-              <path d="M220 150V850M1080 150V850" stroke-dasharray="26 18"/>
-            </g>
-          </svg>
-          <p class="club">Garden City Raiders</p>
-          <div class="club-main">
-            <p class="club-title">Hold your breath.</p>
-            <div class="club-row">
-              <p>Open trials, every Saturday.</p>
-              <span class="club-button">Join a trial</span>
-            </div>
-          </div>
-        </div>
-
-        <input type="range" min="0" max="100" value="34" id="slider" aria-label="Slide between the code and the finished design">
-        <span class="handle" aria-hidden="true"></span>
       </div>
-      <div class="demo-note wrap">
-        <h2 id="demo-title">From code to finished page</h2>
-        <p>Drag the handle to compare them. This is a sample design for an imaginary kabaddi club.</p>
+      <div class="design club-page" aria-hidden="true">
+        <svg class="mat" viewBox="0 0 1300 820" preserveAspectRatio="xMidYMid slice">
+          <g id="mat-lines" fill="none" stroke="currentColor" stroke-width="7">
+            <path d="M60 50H1240V770H60ZM60 130H1240M60 690H1240M650 50V770M310 130V690M990 130V690"/>
+            <path d="M220 130V690M1080 130V690" stroke-dasharray="26 18"/>
+          </g>
+        </svg>
+        <p class="club-name">Garden City Raiders</p>
+        <p class="club-title">Hold your breath.</p>
+        <p class="club-row"><span>Open trials, every Saturday.</span><b>Join a trial</b></p>
       </div>
-    </section>
+      <input type="range" min="0" max="100" value="38" id="slider" aria-label="Slide between the code and the finished design">
+      <span class="handle" aria-hidden="true"></span>
+    </div>
 
-    <!-- SERVICES: change these to match what you want to offer -->
-    <section id="services" class="wrap split">
-      <h2>What I can build for you</h2>
-      <ul class="services">
-        <li>
-          <h3>Personal websites</h3>
-          <p>A page of your own for your profile, your projects and the links you want people to find.</p>
-        </li>
-        <li>
-          <h3>Business websites</h3>
-          <p>What you offer, where you are and how to reach you, on a site that looks as good as your work.</p>
-        </li>
-        <li>
-          <h3>Landing pages</h3>
-          <p>One focused page for a launch, an event or an advert, with one clear thing for visitors to do.</p>
-        </li>
-      </ul>
-    </section>
+    <div class="demo-note">
+      <p><b>The left side is what I write. The right side is what your visitors see.</b><br> This is a sample design for an imaginary kabaddi club.</p>
+      <a class="button gold" href="#contact">Get yours built</a>
+    </div>
+  </section>
 
-    <!-- THIS SITE: every line here is true of this website -->
-    <section class="proof">
-      <div class="wrap split">
-        <div>
-          <h2>You're looking at my first one</h2>
-          <p><a href="https://github.com/Ganeshkumarreddy1718/my-website">Read its code on GitHub</a></p>
-        </div>
-        <dl>
-          <div><dt>Any screen</dt><dd>The layout adjusts to phones, tablets and computers.</dd></div>
-          <div><dt>Its own name</dt><dd>It has its own domain, and an email address to match.</dd></div>
-          <div><dt>Secure</dt><dd>Every visit uses an encrypted connection.</dd></div>
-          <div><dt>Quick to change</dt><dd>Edits go live a few minutes after they're saved.</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" class="wrap split">
-      <h2>About me</h2>
-      <div class="about">
-        <p class="lead">I'm from Bangalore, I study at ISBR College of Engineering, and I work in marketing. So I care about how a website looks, and about what it does for the person paying for it.</p>
-        <p>Away from the screen, I like cricket, kabaddi, travel and cooking.</p>
-        <p><a href="https://www.linkedin.com/in/ganesh-reddy-00847a423/">Connect with me on LinkedIn</a></p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- CONTACT -->
-  <footer id="contact" class="contact">
-    <div class="wrap">
-      <h2>Need a website? Tell me what it's for.</h2>
-      <a class="email" href="mailto:contact@13062009.xyz?subject=I%20need%20a%20website">contact<wbr>@13062009.xyz</a>
-      <div class="foot">
-        <p>Ganesh, Bangalore, India</p>
-        <div class="foot-links">
-          <a href="https://www.linkedin.com/in/ganesh-reddy-00847a423/">LinkedIn</a>
-          <a href="https://github.com/Ganeshkumarreddy1718">GitHub</a>
-        </div>
+  <!-- SERVICES: change these to match what you want to offer -->
+  <section id="services" class="night">
+    <div class="wrap pair">
+      <p class="stack" aria-hidden="true">What<br> I build <span class="script">for you</span></p>
+      <div>
+        <h2><b>One person to talk to,</b> from the first email to the finished website</h2>
+        <p>I design the page and I write the code. You tell me what the website has to do, and I build it around that.</p>
       </div>
     </div>
+    <ul class="wrap posters">
+      <li class="p1">
+        <svg viewBox="0 0 300 240" aria-hidden="true"><circle cx="150" cy="84" r="40"/><path d="M84 146H216M104 168H196"/><rect x="84" y="190" width="60" height="24" rx="12"/><rect x="156" y="190" width="60" height="24" rx="12"/></svg>
+        <h3>Personal websites</h3>
+        <p>Your profile, your projects and the links you want people to find.</p>
+      </li>
+      <li class="p2">
+        <svg viewBox="0 0 300 240" aria-hidden="true"><path d="M60 96L76 44H224L240 96Z"/><path d="M60 96A22 22 0 0 0 105 96A22 22 0 0 0 150 96A22 22 0 0 0 195 96A22 22 0 0 0 240 96M74 118V212H226V118"/><rect x="94" y="136" width="56" height="44"/><path d="M172 212V136H208V212"/></svg>
+        <h3>Business websites</h3>
+        <p>What you offer, where you are and how to reach you.</p>
+      </li>
+      <li class="p3">
+        <svg viewBox="0 0 300 240" aria-hidden="true"><rect x="60" y="40" width="180" height="172" rx="10"/><path d="M60 66H240M92 100H208M108 122H192"/><rect class="fill" x="100" y="148" width="100" height="36" rx="18"/></svg>
+        <h3>Landing pages</h3>
+        <p>One page for a launch, an event or an advert, with one clear thing to do.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- THIS SITE: every line here is true of this website -->
+  <section class="bright">
+    <div class="wrap pair">
+      <div>
+        <p class="script" aria-hidden="true">you’re looking at</p>
+        <p class="first">My first</p>
+        <h2>This website is <b>the first one I’ve built</b></h2>
+        <p>Every part of it is open for you to check, including the code it’s made from.</p>
+        <a class="button dark" href="https://github.com/Ganeshkumarreddy1718/my-website">Read the code on GitHub</a>
+      </div>
+      <dl>
+        <div><dt>Any screen</dt><dd>Fits phones, tablets and computers</dd></div>
+        <div><dt>2 files</dt><dd>One for the words, one for the look</dd></div>
+        <div><dt>Own domain</dt><dd>With an email address to match</dd></div>
+        <div><dt>HTTPS</dt><dd>Every visit is encrypted</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="wrap pair contact">
+    <div>
+      <p class="script" aria-hidden="true">say hello</p>
+      <h2><b>Need a website?</b> Tell me what it’s for.</h2>
+      <p>Write to me at</p>
+      <a class="email" href="mailto:contact@13062009.xyz?subject=I%20need%20a%20website">contact@13062009.xyz</a>
+    </div>
+    <div class="card list">
+      <svg class="strokes" viewBox="0 0 220 110" aria-hidden="true"><path d="M5 6C60 50 130 84 214 104M54 12C90 50 130 74 176 90"/></svg>
+      <h3>Helpful things to include</h3>
+      <ul>
+        <li>What the website should do for you <span>Purpose</span></li>
+        <li>Who will be visiting it <span>People</span></li>
+        <li>Two or three websites you like <span>Style</span></li>
+        <li>When you’d like it to be live <span>Date</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="night">
+    <div class="wrap social">
+      <a href="https://www.linkedin.com/in/ganesh-reddy-00847a423/">Connect on LinkedIn <span>Ganesh Reddy</span></a>
+      <a href="https://github.com/Ganeshkumarreddy1718">See my code on GitHub <span>Ganeshkumarreddy1718</span></a>
+      <a href="mailto:contact@13062009.xyz?subject=I%20need%20a%20website">Send me an email <span>contact@13062009.xyz</span></a>
+    </div>
+    <div class="wrap small">
+      <span class="mark" aria-hidden="true">G</span>
+      <p>Ganesh, Bangalore, India</p>
+      <p class="made">Designed and built by Ganesh</p>
+    </div>
+    <p class="giant" aria-hidden="true">Ganesh</p>
   </footer>
 
   <script>
@@ -164,8 +273,15 @@
     const slider = document.getElementById('slider');
     const demo = document.getElementById('demo');
     slider.addEventListener('input', () => {
-      demo.classList.add('touched');
       demo.style.setProperty('--split', slider.value + '%');
+    });
+
+    // Turns the form into a ready-to-send email in the visitor's own email app
+    document.getElementById('email-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = new FormData(event.target);
+      const body = `Hi Ganesh,\n\nI need a website for: ${form.get('about')}\n\nFrom,\n${form.get('name')}`;
+      location.href = 'mailto:contact@13062009.xyz?subject=' + encodeURIComponent('I need a website') + '&body=' + encodeURIComponent(body);
     });
   </script>
 </body>
