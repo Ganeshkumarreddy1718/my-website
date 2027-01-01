@@ -52,6 +52,8 @@ h4 { font: 700 1.75rem/1 var(--tall); }
 /* A heading with a short text beside it */
 .head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: end; gap: 1.25rem clamp(2rem, 6vw, 5rem); }
 
+[hidden] { display: none !important; }
+
 .skip { position: absolute; left: 1rem; top: -6rem; z-index: 30; padding: 0.6rem 1rem; background: white; color: var(--ink); }
 .skip:focus { top: 1rem; }
 
@@ -111,9 +113,10 @@ nav a:hover { color: var(--sky); }
 
 /* The phone stands beside the laptop and overlaps only its frame */
 .devices { position: relative; align-self: end; padding-right: 15%; }
-.laptop img { width: 100%; border: clamp(5px, 0.7vw, 11px) solid #0b1020; border-bottom-width: clamp(7px, 0.9vw, 14px); border-radius: 0.9rem 0.9rem 0 0; }
+.laptop .screen { aspect-ratio: 16 / 10; border: clamp(5px, 0.7vw, 11px) solid #0b1020; border-bottom-width: clamp(7px, 0.9vw, 14px); border-radius: 0.9rem 0.9rem 0 0; }
 .base { height: clamp(9px, 1.2vw, 18px); margin-inline: -4%; border-radius: 0 0 1.2rem 1.2rem; background: linear-gradient(#d5dae6, #98a1b8); }
-.phone { position: absolute; right: 0; bottom: 0; width: 17%; border: clamp(3px, 0.4vw, 6px) solid #0b1020; border-radius: clamp(0.6rem, 1.3vw, 1.2rem); box-shadow: 0 0 0 1px #5c6fa8; }
+.phone { position: absolute; right: 0; bottom: 0; width: 17%; }
+.phone .screen { aspect-ratio: 9 / 18.5; border: clamp(3px, 0.4vw, 6px) solid #0b1020; border-radius: clamp(0.6rem, 1.3vw, 1.2rem); box-shadow: 0 0 0 1px #5c6fa8; }
 
 /* ABOUT */
 .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; gap: 2.5rem clamp(2.5rem, 8vw, 7rem); }
@@ -153,6 +156,11 @@ nav a:hover { color: var(--sky); }
 .club-page .club-title { margin-top: auto; font-size: 22.5cqw; font-weight: 900; line-height: 0.76; letter-spacing: -0.02em; text-transform: uppercase; }
 .club-row { display: flex; align-items: center; justify-content: space-between; margin-block: 4cqw 4cqw; font-size: 3.4cqw; line-height: 1; }
 .club-row b { padding: 0.6em 1em 0.5em; background: var(--mat-text); color: #8f2808; }
+.phone .club-page > p { margin-inline: 8cqw; }
+.phone .club-page .club-name { margin-top: 12cqw; font-size: 9cqw; }
+.phone .club-page .club-title { font-size: 31cqw; line-height: 0.8; }
+.phone .club-row { flex-direction: column; align-items: start; gap: 6cqw; margin-block: 8cqw 11cqw; font-size: 9cqw; }
+
 /* DEMO */
 .demo {
   --split: 38%;
@@ -204,12 +212,9 @@ nav a:hover { color: var(--sky); }
 .cards li { display: flex; flex-direction: column; padding: 1.4rem 1.5rem 1.25rem; border-radius: 0.9rem; background: #273974; }
 .cards svg { width: 1.9rem; margin-bottom: 0.9rem; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .cards h4 + p { margin-top: 0.45rem; font-size: 1.25rem; line-height: 1.35; }
-.cards .area { margin-top: auto; padding-top: 0.9rem; color: #c5d1f1; font: 500 1.2rem/1.1 var(--tall); }
-.small-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .small-cards li { padding: 1.1rem 1.15rem 1rem; background: none; box-shadow: inset 0 0 0 1px #5a6fb0; }
 .small-cards svg { display: none; }
 .small-cards h4 { font-size: 1.6rem; }
-.small-cards h4 + p { font-size: 1.15rem; }
 
 /* SERVICES */
 .posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; margin-top: 2.5rem; }
@@ -228,6 +233,7 @@ nav a:hover { color: var(--sky); }
 .email { display: inline-block; font: 800 clamp(2.2rem, 3.8vw, 3.1rem)/1.15 var(--tall); }
 .hint-title { margin-top: 1.5rem; }
 .hints li::before { background: var(--ink); }
+.reply-time { margin-top: 1rem; text-align: center; }
 .card { border-radius: 1.5rem; background: white; box-shadow: var(--shadow); }
 form { display: grid; padding: 1.5rem 1rem 1rem; }
 form label { display: block; margin-inline: 1.5rem; padding-block: 0.6rem; border-bottom: 1px solid var(--line); }
@@ -275,9 +281,7 @@ form .button { margin-top: 1.5rem; padding-block: 1.1rem 1rem; }
 @media (max-width: 640px) {
   body { font-size: 1.3rem; }
   .about { grid-template-columns: minmax(0, 1fr); }
-  .cards:not(.small-cards), .posters, .slots, .social { grid-template-columns: minmax(0, 1fr); }
-  .cards:not(.small-cards) { grid-auto-rows: 1fr; }
-  .small-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .cards, .cards.small-cards, .posters, .slots, .social { grid-template-columns: minmax(0, 1fr); }
   .posters svg { height: 7.5rem; }
   .slot { padding: 1.4rem; }
   .actions { gap: 0.6rem; }

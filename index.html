@@ -60,10 +60,25 @@
             <a class="button line" href="#contact">Contact me</a>
           </div>
         </div>
-        <!-- Screenshots of this website on a laptop and a phone -->
+        <!-- The sample kabaddi club design on a laptop and a phone -->
         <div class="devices" aria-hidden="true">
-          <div class="laptop"><img src="shot-laptop.jpg" width="1200" height="750" alt=""><div class="base"></div></div>
-          <img class="phone" src="shot-phone.jpg" width="390" height="800" alt="">
+          <div class="laptop">
+            <div class="screen club-page">
+              <svg class="mat" viewBox="0 0 1300 820" preserveAspectRatio="xMidYMid slice"><use href="#mat-lines"/></svg>
+              <p class="club-name">Garden City Raiders</p>
+              <p class="club-title">Hold your breath.</p>
+              <p class="club-row"><span>Open trials, every Saturday.</span><b>Join a trial</b></p>
+            </div>
+            <div class="base"></div>
+          </div>
+          <div class="phone">
+            <div class="screen club-page">
+              <svg class="mat" viewBox="0 0 1300 820" preserveAspectRatio="xMidYMid slice"><use href="#mat-lines"/></svg>
+              <p class="club-name">Garden City Raiders</p>
+              <p class="club-title">Hold your breath.</p>
+              <p class="club-row"><span>Open trials, every Saturday.</span><b>Join a trial</b></p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -101,11 +116,11 @@
           </div>
         </article>
 
-        <!-- TWO EMPTY SLOTS. To use one, replace everything between <article> and </article>:
+        <!-- TWO EMPTY SLOTS, hidden for now. To show them, delete the word "hidden" below. To use one, replace everything between <article> and </article>:
              change the heading and the sentence, and add a link like this:
              <a href="https://your-link-here">See the project</a>
              Then change class="slot" to class="slot filled". -->
-        <div class="slots">
+        <div class="slots" hidden>
           <article class="slot">
             <h3>Project coming soon</h3>
             <p>This space is for my next project.</p>
@@ -215,6 +230,7 @@
             <li>when you’d like it to be live</li>
           </ul>
         </div>
+        <div>
       <form class="card" id="email-form" action="mailto:contact@13062009.xyz" method="post" enctype="text/plain">
         <label><span>Your name</span><input name="name" autocomplete="name" maxlength="100" required></label>
         <label><span>Your email</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
@@ -223,6 +239,8 @@
         <button class="button blue" type="submit">Send message</button>
         <p class="form-note" role="status"></p>
       </form>
+          <p class="reply-time">I usually reply within 1 day.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -323,13 +341,12 @@
     const nextList = document.getElementById('skills-next');
 
     fetch('pillars.json', { cache: 'no-cache' }).then(answer => answer.json()).then(({ pillars }) => {
-      const all = pillars.flatMap(p => p.technologies.map(t => ({ ...t, area: p.title, icon: p.icon })));
+      const all = pillars.flatMap(p => p.technologies.map(t => ({ ...t, icon: p.icon })));
       const card = (t) => `
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">${icons[t.icon] || icons.code}</svg>
           <h4>${safe(t.name)}</h4>
           ${t.note ? `<p>${safe(t.note)}</p>` : ''}
-          <p class="area">${safe(t.area)}</p>
         </li>`;
       nowList.innerHTML = all.filter(t => t.status !== 'goal').map(card).join('');
       nextList.innerHTML = all.filter(t => t.status === 'goal').map(card).join('');

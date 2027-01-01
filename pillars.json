@@ -5,8 +5,7 @@
       "icon": "network",
       "technologies": [
         { "name": "AI & ML degree", "status": "learning", "note": "First year at ISBR College of Engineering and Technology." },
-        { "name": "Machine learning", "status": "goal", "note": "" },
-        { "name": "Deep learning", "status": "goal", "note": "" }
+        { "name": "Machine learning", "status": "goal", "note": "Teaching computers with data." }
       ]
     },
     {
@@ -15,7 +14,7 @@
       "technologies": [
         { "name": "C", "status": "learning", "note": "Variables, loops, arrays, functions and pointers." },
         { "name": "HTML & CSS", "status": "learning", "note": "Practising on this website." },
-        { "name": "Python", "status": "goal", "note": "My next language." }
+        { "name": "Python", "status": "goal", "note": "My next programming language." }
       ]
     },
     {
@@ -23,27 +22,20 @@
       "icon": "cube",
       "technologies": [
         { "name": "Solid Edge & 3D modelling", "status": "learning", "note": "Along with engineering drawing." },
-        { "name": "Hackathons", "status": "goal", "note": "" },
-        { "name": "Open-source contributions", "status": "goal", "note": "" },
-        { "name": "Internships", "status": "goal", "note": "" }
+        { "name": "Hackathons", "status": "goal", "note": "Building an idea with a team, fast." }
       ]
     },
     {
       "title": "Data Science & Analytics",
       "icon": "chart",
-      "technologies": [
-        { "name": "Statistics", "status": "goal", "note": "" },
-        { "name": "Python for data", "status": "goal", "note": "After Python basics." },
-        { "name": "Data visualisation", "status": "goal", "note": "" }
-      ]
+      "technologies": []
     },
     {
       "title": "Emerging Technologies",
       "icon": "spark",
       "technologies": [
         { "name": "AI-assisted coding", "status": "learning", "note": "Used to help build this website." },
-        { "name": "Cloud hosting", "status": "learning", "note": "This website runs on Cloudflare." },
-        { "name": "Generative AI", "status": "goal", "note": "" }
+        { "name": "Cloud hosting", "status": "learning", "note": "This website runs on Cloudflare." }
       ]
     }
   ]
