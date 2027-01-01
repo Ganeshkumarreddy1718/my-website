@@ -1,0 +1,54 @@
+{
+  "pillars": [
+    {
+      "title": "AI & ML Specialization",
+      "icon": "network",
+      "description": "The field I chose for my engineering degree.",
+      "technologies": [
+        { "name": "AI & ML degree", "status": "learning", "note": "First year at ISBR College of Engineering and Technology." },
+        { "name": "Machine learning", "status": "goal", "note": "" },
+        { "name": "Deep learning", "status": "goal", "note": "" }
+      ]
+    },
+    {
+      "title": "Programming & Development",
+      "icon": "code",
+      "description": "The languages I use to turn an idea into something that runs.",
+      "technologies": [
+        { "name": "C", "status": "learning", "note": "Variables, loops, arrays, functions and pointers." },
+        { "name": "HTML & CSS", "status": "learning", "note": "Practising on this website." },
+        { "name": "Python", "status": "goal", "note": "The next language I want to learn." }
+      ]
+    },
+    {
+      "title": "Innovation & Projects",
+      "icon": "cube",
+      "description": "Learning by designing and making things.",
+      "technologies": [
+        { "name": "Solid Edge & 3D modelling", "status": "learning", "note": "Along with engineering drawing." },
+        { "name": "Hackathons", "status": "goal", "note": "" },
+        { "name": "Open-source contributions", "status": "goal", "note": "" }
+      ]
+    },
+    {
+      "title": "Data Science & Analytics",
+      "icon": "chart",
+      "description": "Finding out what numbers are really saying. I haven’t started this one yet.",
+      "technologies": [
+        { "name": "Statistics", "status": "goal", "note": "" },
+        { "name": "Python for data", "status": "goal", "note": "After I’ve learned the basics of Python." },
+        { "name": "Data visualisation", "status": "goal", "note": "" }
+      ]
+    },
+    {
+      "title": "Emerging Technologies",
+      "icon": "spark",
+      "description": "Newer tools I’m trying out early.",
+      "technologies": [
+        { "name": "AI-assisted coding", "status": "learning", "note": "Used to help build this website." },
+        { "name": "Cloud hosting", "status": "learning", "note": "This website runs on Cloudflare." },
+        { "name": "Generative AI", "status": "goal", "note": "" }
+      ]
+    }
+  ]
+}

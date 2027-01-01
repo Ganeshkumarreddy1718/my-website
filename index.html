@@ -16,7 +16,7 @@
   <link rel="canonical" href="https://13062009.xyz/">
 
   <!-- The small icon on the browser tab -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c2a56'/%3E%3Cpath d='M22 11.5A7.5 7.5 0 1 0 23.5 17H17' fill='none' stroke='%239fdcff' stroke-width='3.4'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c2a56'/%3E%3Ctext x='16' y='22.500' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='800' font-size='17' fill='%239fdcff'%3EGR%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,15 +32,22 @@
       <path d="M-60 640C260 470 560 150 760-60M-40 760C300 520 700 190 960 220C1180 250 1190 520 1010 760" fill="none" stroke="currentColor" stroke-width="34"/>
     </svg>
 
-    <header class="top wrap">
-      <a class="mark" href="#main" aria-label="Ganesh, top of page">G</a>
-      <nav aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#journey" aria-label="Learning Journey"><span class="long">Learning </span>Journey</a>
-        <a class="wide-only" href="#demo-title">Demo</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
-      </nav>
+    <!-- MENU: stays at the top while people scroll -->
+    <header class="top" id="top-bar">
+      <div class="top-row">
+        <a class="mark" href="#main" aria-label="Ganesh Reddy, top of page">GR</a>
+        <nav id="menu" aria-label="Main">
+          <a href="#about">About</a>
+          <a href="#pillars">Pillars</a>
+          <a href="#journey">Learning Journey</a>
+          <a href="#projects">Projects</a>
+          <a href="#demo-title">Demo</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="button sky resume" href="Ganesh-Reddy-Resume.pdf" download>Resume</a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
     </header>
 
     <main id="main" class="hero-main">
@@ -76,7 +83,7 @@
     </main>
   </div>
 
-  <!-- EMAIL FORM: opens the visitor’s own email app with the message filled in -->
+  <!-- CONTACT FORM: sends the message to you by email (see worker.js) -->
   <section class="wrap pair write">
     <div>
       <p class="script" aria-hidden="true">websites</p>
@@ -84,11 +91,14 @@
     </div>
     <div>
       <h3>Tell me what you need</h3>
-      <p>I make websites for people and small businesses. Fill this in and your email app will open with the message ready to send.</p>
+      <p>I make websites for people and small businesses. Fill this in and your message comes straight to my inbox.</p>
       <form class="card" id="email-form" action="mailto:contact@13062009.xyz" method="post" enctype="text/plain">
-        <label><span>Your name</span><input name="name" autocomplete="name" required></label>
-        <label><span>What is the website for?</span><input name="about" autocomplete="off" required></label>
-        <button class="button blue" type="submit">Write the email</button>
+        <label><span>Your name</span><input name="name" autocomplete="name" maxlength="100" required></label>
+        <label><span>Your email</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+        <label><span>Your message</span><textarea name="message" rows="3" maxlength="5000" required></textarea></label>
+        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="button blue" type="submit">Send message</button>
+        <p class="form-note" role="status"></p>
       </form>
     </div>
   </section>
@@ -101,7 +111,10 @@
         <p class="lead">I’m from Bangalore, I study at ISBR College of Engineering and Technology, and I work in marketing. So I care about how a website looks, and about <b>what it does for the person paying for it</b>.</p>
         <a class="button sky" href="https://www.linkedin.com/in/ganesh-reddy-00847a423/">Connect on LinkedIn</a>
       </div>
-      <p>Away from the screen, I like <em>cricket, kabaddi, travel</em> and <em>cooking</em>.</p>
+      <div>
+        <img class="portrait" src="ganesh.jpg" width="900" height="900" loading="lazy" alt="Ganesh, wearing a navy jacket and a white shirt">
+        <p>Away from the screen, I like <em>cricket, kabaddi, travel</em> and <em>cooking</em>.</p>
+      </div>
     </div>
 
     <div class="tiles">
@@ -140,6 +153,24 @@
         </svg>
         <figcaption>Travel</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- MY DOMAIN PILLARS: the words are in pillars.json. Change them with the admin page. -->
+  <section id="pillars" class="pillars" aria-labelledby="pillars-title">
+    <div class="wrap">
+      <div class="pillars-head">
+        <h2 id="pillars-title" class="big">My domain <b>pillars</b></h2>
+        <div>
+          <p>I’m a first-year AI &amp; ML engineering student. These are the five areas I’m building my skills in, and where I’ve got to in each.</p>
+          <ul class="legend">
+            <li class="skill">Existing skill</li>
+            <li class="learning">Learning now</li>
+            <li class="goal">Future goal</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pillar-grid" id="pillar-grid"></div>
     </div>
   </section>
 
@@ -229,6 +260,38 @@
     ];
   </script>
 
+  <!-- PROJECTS AND HACKATHONS: copy an <article> to add a new one -->
+  <section id="projects" class="wrap projects" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="big">Projects <b>&amp; hackathons</b></h2>
+    <div class="project-grid">
+      <article class="project rise">
+        <div class="shot shot-site" aria-hidden="true"><span>Ganesh</span></div>
+        <p class="tag learning">In progress</p>
+        <h3>This website</h3>
+        <p>My personal portfolio, with its own domain, a contact form and an admin page. I’m building it with help from AI coding tools.</p>
+        <a href="https://github.com/Ganeshkumarreddy1718/my-website">See the code on GitHub</a>
+      </article>
+      <article class="project rise">
+        <div class="shot club-page" aria-hidden="true">
+          <svg class="mat" viewBox="0 0 1300 820" preserveAspectRatio="xMidYMid slice"><use href="#mat-lines"/></svg>
+          <p class="club-name">Garden City Raiders</p>
+          <p class="club-title">Hold your breath.</p>
+          <p class="club-row"><span>Open trials, every Saturday.</span><b>Join a trial</b></p>
+        </div>
+        <p class="tag sample">Design sample</p>
+        <h3>Kabaddi club home page</h3>
+        <p>A practice design for an imaginary club. It wasn’t made for a client.</p>
+        <a href="#demo-title">Try the demo</a>
+      </article>
+      <article class="project empty rise">
+        <div class="shot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3c0 4 1 6 4 6M17 5h4c0 4-1 6-4 6M12 15v5M8 21h8"/></svg></div>
+        <p class="tag goal">Future goal</p>
+        <h3>My first hackathon</h3>
+        <p>I haven’t taken part in one yet. When I do, what I made will be shown here.</p>
+      </article>
+    </div>
+  </section>
+
   <!-- DEMO: drag the handle to compare the code with the finished design -->
   <section class="demo-section" aria-labelledby="demo-title">
     <p class="kicker"><b>See how it works</b> drag the handle</p>
@@ -314,7 +377,7 @@
       </div>
       <dl>
         <div><dt>Any screen</dt><dd>Fits phones, tablets and computers</dd></div>
-        <div><dt>2 files</dt><dd>One for the words, one for the look</dd></div>
+        <div><dt>Open code</dt><dd>Every file is there for you to read</dd></div>
         <div><dt>Own domain</dt><dd>With an email address to match</dd></div>
         <div><dt>HTTPS</dt><dd>Every visit is encrypted</dd></div>
       </dl>
@@ -343,12 +406,22 @@
 
   <footer class="night">
     <div class="wrap social">
-      <a href="https://www.linkedin.com/in/ganesh-reddy-00847a423/">Connect on LinkedIn <span>Ganesh Reddy</span></a>
-      <a href="https://github.com/Ganeshkumarreddy1718">See my code on GitHub <span>Ganeshkumarreddy1718</span></a>
-      <a href="mailto:contact@13062009.xyz?subject=I%20need%20a%20website">Send me an email <span>contact@13062009.xyz</span></a>
+      <a href="https://www.linkedin.com/in/ganesh-reddy-00847a423/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2.300 7.600V19h3V9.600zM6.800 5a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zM10.200 9.600V19h3v-5c0-1.300.6-2.100 1.700-2.100s1.600.8 1.600 2.100v5h3v-5.500c0-2.700-1.400-4.100-3.400-4.100-1.400 0-2.300.7-2.900 1.600V9.600z"/></svg>Connect on LinkedIn <span>Ganesh Reddy</span></a>
+      <a href="https://github.com/Ganeshkumarreddy1718"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.160 19.490c.5.090.680-.220.680-.480v-1.700c-2.780.6-3.370-1.340-3.370-1.340-.450-1.160-1.110-1.470-1.110-1.470-.910-.620.070-.6.070-.6 1 .070 1.530 1.030 1.530 1.030.890 1.530 2.340 1.090 2.910.830.090-.650.350-1.090.630-1.340-2.220-.250-4.550-1.110-4.550-4.940 0-1.090.390-1.980 1.030-2.680-.1-.250-.450-1.270.1-2.650 0 0 .840-.270 2.750 1.020a9.600 9.600 0 0 1 5 0c1.910-1.290 2.750-1.020 2.750-1.020.550 1.380.2 2.400.1 2.650.640.7 1.030 1.590 1.030 2.680 0 3.840-2.340 4.680-4.570 4.930.360.310.680.920.680 1.850V21c0 .270.180.580.690.480A10 10 0 0 0 12 2z"/></svg>See my code on GitHub <span>Ganeshkumarreddy1718</span></a>
+      <a href="mailto:contact@13062009.xyz?subject=I%20need%20a%20website"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M2.500 5h19v14h-19zM2.500 6l9.500 7 9.500-7"/></svg>Send me an email <span>contact@13062009.xyz</span></a>
     </div>
+    <nav class="wrap foot-nav" aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#pillars">Pillars</a>
+      <a href="#journey">Learning Journey</a>
+      <a href="#projects">Projects</a>
+      <a href="#demo-title">Demo</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="Ganesh-Reddy-Resume.pdf" download>Resume</a>
+    </nav>
     <div class="wrap small">
-      <span class="mark" aria-hidden="true">G</span>
+      <span class="mark" aria-hidden="true">GR</span>
       <p>Ganesh, Bangalore, India</p>
       <p class="made">Designed and built by Ganesh</p>
     </div>
@@ -363,13 +436,54 @@
       demo.style.setProperty('--split', slider.value + '%');
     });
 
-    // Turns the form into a ready-to-send email in the visitor's own email app
-    document.getElementById('email-form').addEventListener('submit', (event) => {
+    // Sends the contact form. If that fails, offers the visitor's own email app instead.
+    document.getElementById('email-form').addEventListener('submit', async (event) => {
       event.preventDefault();
-      const form = new FormData(event.target);
-      const body = `Hi Ganesh,\n\nI need a website for: ${form.get('about')}\n\nFrom,\n${form.get('name')}`;
-      location.href = 'mailto:contact@13062009.xyz?subject=' + encodeURIComponent('I need a website') + '&body=' + encodeURIComponent(body);
+      const form = event.target;
+      const note = form.querySelector('.form-note');
+      const button = form.querySelector('button');
+      const data = Object.fromEntries(new FormData(form));
+      button.disabled = true;
+      note.className = 'form-note';
+      note.textContent = 'Sending…';
+      let result = { ok: false, message: 'Your message could not be sent.' };
+      let status = 0;
+      try {
+        const answer = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        status = answer.status;
+        result = await answer.json();
+      } catch { /* keeps the message above */ }
+      button.disabled = false;
+      note.textContent = result.message;
+      note.classList.add(result.ok ? 'good' : 'bad');
+      if (result.ok) { form.reset(); return; }
+      if (status === 400 || status === 429) return;
+      const link = document.createElement('a');
+      link.textContent = 'Send it from your email app instead';
+      link.href = 'mailto:contact@13062009.xyz?subject=' + encodeURIComponent('Message from ' + data.name) + '&body=' + encodeURIComponent(data.message);
+      note.append(' ', link);
     });
+
+    // Menu bar: turns solid after scrolling, and opens as a list on phones
+    const topBar = document.getElementById('top-bar');
+    const menuButton = topBar.querySelector('.menu-button');
+    const showMenu = (open) => {
+      topBar.classList.toggle('menu-open', open);
+      menuButton.setAttribute('aria-expanded', open);
+      menuButton.textContent = open ? 'Close' : 'Menu';
+    };
+    menuButton.addEventListener('click', () => showMenu(!topBar.classList.contains('menu-open')));
+    topBar.querySelector('nav').addEventListener('click', (event) => { if (event.target.closest('a')) showMenu(false); });
+    addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && topBar.classList.contains('menu-open')) { showMenu(false); menuButton.focus(); }
+    });
+    const solidBar = () => topBar.classList.toggle('solid', scrollY > 30);
+    addEventListener('scroll', solidBar, { passive: true });
+    solidBar();
 
     // LEARNING JOURNEY: builds the timeline from the milestones list above
     const icons = {
@@ -379,6 +493,8 @@
       globe: '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c5 5 5 14 0 19M12 2.5c-5 5-5 14 0 19"/>',
       terminal: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3M12 15h5"/>',
       network: '<circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7 7.5l3 3M7 16.500l3-3M14 10.500l3-3M14 13.500l3 3"/>',
+      chart: '<path d="M3 3v18h18M8 17v-5M13 17V7M18 17v-8"/>',
+      spark: '<path d="M12 2l2.500 7.500L22 12l-7.500 2.500L12 22l-2.500-7.500L2 12l7.500-2.500z"/>',
       trophy: '<path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3c0 4 1 6 4 6M17 5h4c0 4-1 6-4 6M12 15v5M8 21h8"/>',
       briefcase: '<rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V4h8v3M2 13h20M12 12v3"/>'
     };
@@ -429,6 +545,44 @@
       if (entry.isIntersecting) { entry.target.classList.add('seen'); watcher.unobserve(entry.target); }
     }), { rootMargin: '0px 0px -12% 0px' });
     stops.forEach(stop => watcher.observe(stop));
+    document.querySelectorAll('.rise').forEach(item => watcher.observe(item));
+
+    // DOMAIN PILLARS: reads pillars.json and builds the cards
+    const levelNames = { skill: 'Existing skill', learning: 'Learning now', goal: 'Future goal' };
+    const safe = (text) => String(text ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const grid = document.getElementById('pillar-grid');
+
+    fetch('pillars.json', { cache: 'no-cache' }).then(answer => answer.json()).then(({ pillars }) => {
+      const order = ['skill', 'learning', 'goal'];
+      grid.innerHTML = pillars.map((p, i) => {
+        const tech = p.technologies.filter(t => levelNames[t.status])
+          .sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
+        return `
+        <article class="pillar rise">
+          <div class="pillar-top"><span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icons[p.icon] || icons.code}</svg></span><p>Pillar ${i + 1}</p></div>
+          <h3><button type="button" aria-expanded="false" aria-controls="pillar-${i}">${safe(p.title)}</button></h3>
+          <p>${safe(p.description)}</p>
+          <ul class="chips">${tech.map(t => `<li class="${t.status}">${safe(t.name)}<span class="hidden-text">, ${levelNames[t.status]}</span></li>`).join('')}</ul>
+          <div class="pillar-more" id="pillar-${i}"><div>
+            ${order.map(level => {
+              const group = tech.filter(t => t.status === level);
+              return group.length ? `<h4 class="${level}">${levelNames[level]}</h4><ul>${group.map(t => `<li><b>${safe(t.name)}</b>${t.note ? ` ${safe(t.note)}` : ''}</li>`).join('')}</ul>` : '';
+            }).join('')}
+          </div></div>
+          <span class="pillar-hint" aria-hidden="true"></span>
+        </article>`;
+      }).join('');
+      grid.querySelectorAll('.rise').forEach(item => watcher.observe(item));
+      if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+    }).catch(() => { grid.innerHTML = '<p>This section could not load. Please refresh the page.</p>'; });
+
+    grid.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', open);
+      button.closest('.pillar').classList.toggle('open', open);
+    });
   </script>
 </body>
 </html>

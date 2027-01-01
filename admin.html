@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- admin.html edits the Domain Pillars. Anyone can open this page, but only someone
+     signed in to your GitHub account can save, so nobody else can change your website. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin | Domain Pillars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..700;1,400..700&family=Sofia+Sans+Extra+Condensed:wght@300..900&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: var(--paper); font-size: 1.25rem; }
+    .bar { padding-block: 1.25rem; background: var(--navy); color: white; }
+    .bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; }
+    h1 { font: 800 2.2rem/1 var(--tall); text-transform: uppercase; }
+    main { padding-block: 2rem 4rem; }
+    .box { margin-top: 1.25rem; padding: 1.5rem; border: 0; border-radius: 1rem; background: white; box-shadow: 0 2px 10px rgb(28 42 86 / 0.08); }
+    label { display: block; color: #4a5470; font: 600 1.15rem/1.3 var(--tall); text-transform: uppercase; }
+    input, textarea, select { display: block; width: 100%; margin-top: 0.2rem; padding: 0.55rem 0.7rem; border: 1px solid #9aa5bf; border-radius: 0.4rem; background: white; color: var(--ink); font: 450 1.2rem/1.3 var(--book); text-transform: none; }
+    .top-fields { display: grid; grid-template-columns: 2fr 3fr; gap: 1rem; margin-top: 1rem; }
+    .tech { display: grid; grid-template-columns: 3fr 2fr 4fr auto; align-items: end; gap: 0.75rem; padding-block: 0.9rem; border-top: 1px solid var(--line); }
+    .tech:first-child { margin-top: 1.25rem; }
+    .box-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .plain { padding: 0.55rem 0.9rem 0.5rem; border: 1px solid #9aa5bf; border-radius: 0.4rem; background: white; color: var(--ink); font: 600 1.2rem/1.2 var(--tall); text-transform: uppercase; cursor: pointer; }
+    .plain:hover { border-color: var(--ink); }
+    .delete { color: #a8231b; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.25rem; }
+    ol.steps { margin: 0.75rem 0 0; padding-left: 1.4rem; }
+    ol.steps li { padding: 0.35rem 0 0.35rem 0.3rem; }
+    .save .button { padding: 0.6rem 1.4rem 0.52rem; font-size: 1.3rem; }
+    #note { min-height: 1.4em; margin-top: 0.75rem; font-weight: 600; }
+    @media (max-width: 760px) { .top-fields, .tech { grid-template-columns: minmax(0, 1fr); } .tech button { justify-self: start; } }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap"><h1>Admin: Domain Pillars</h1><a href="/#pillars">View my website</a></div>
+  </header>
+  <main class="wrap">
+    <p>Change anything below. Your website stays the same until you finish the steps under “Save to my website”.</p>
+    <div id="editor"></div>
+    <div class="row">
+      <button class="plain" type="button" id="add-pillar">Add a pillar</button>
+      <button class="plain" type="button" id="undo" disabled>Undo last add or delete</button>
+    </div>
+
+    <section class="box save">
+      <h2 style="font-size:2.2rem"><b>Save to my website</b></h2>
+      <ol class="steps">
+        <li><button class="button blue" type="button" id="copy">Copy my changes</button></li>
+        <li><a class="button dark" href="https://github.com/Ganeshkumarreddy1718/my-website/edit/main/pillars.json" target="_blank" rel="noopener">Open the file on GitHub</a></li>
+        <li>Click inside the text on GitHub, select all of it (Cmd + A), then paste (Cmd + V).</li>
+        <li>Click the green <b>Commit changes</b> button twice. Your website updates in a minute or two.</li>
+      </ol>
+      <p id="note" role="status"></p>
+    </section>
+  </main>
+
+  <script>
+    const levels = { skill: 'Existing skill', learning: 'Learning now', goal: 'Future goal' };
+    const iconNames = { network: 'AI network', code: 'Code', cube: 'Cube', chart: 'Chart', spark: 'Spark', globe: 'Globe', terminal: 'Terminal', trophy: 'Trophy', cap: 'Graduation cap', briefcase: 'Briefcase' };
+    const editor = document.getElementById('editor');
+    const note = document.getElementById('note');
+    const undoButton = document.getElementById('undo');
+    let pillars = [];
+    let history = [];
+    let changed = false;
+
+    const make = (tag, props = {}, ...children) => { const el = Object.assign(document.createElement(tag), props); el.append(...children); return el; };
+    const touched = () => { changed = true; note.textContent = 'You have changes that are not on your website yet.'; };
+    const remember = () => { history.push(JSON.stringify(pillars)); undoButton.disabled = false; };
+
+    // A labelled box that writes straight back into the data
+    const field = (text, item, key, type = 'input', options) => {
+      const box = make(type);
+      if (options) for (const [value, name] of Object.entries(options)) box.append(make('option', { value, textContent: name }));
+      box.value = item[key] ?? '';
+      box.addEventListener('input', () => { item[key] = box.value; touched(); });
+      return make('label', {}, text, box);
+    };
+    const change = (action) => { remember(); action(); touched(); draw(); };
+
+    function draw() {
+      editor.replaceChildren(...pillars.map((pillar, i) => {
+        const techs = make('div', {}, ...pillar.technologies.map((tech, t) => make('div', { className: 'tech' },
+          field('Technology', tech, 'name'),
+          field('Status', tech, 'status', 'select', levels),
+          field('Short note (optional)', tech, 'note'),
+          make('button', { type: 'button', className: 'plain delete', textContent: 'Delete', ariaLabel: `Delete ${tech.name || 'technology'}`, onclick: () => change(() => pillar.technologies.splice(t, 1)) })
+        )));
+        return make('section', { className: 'box' },
+          make('div', { className: 'box-head' },
+            make('h3', { textContent: `Pillar ${i + 1}` }),
+            make('button', { type: 'button', className: 'plain delete', textContent: 'Delete pillar', onclick: () => change(() => pillars.splice(i, 1)) })),
+          make('div', { className: 'top-fields' },
+            field('Heading', pillar, 'title'),
+            field('Description', pillar, 'description'),
+            field('Icon', pillar, 'icon', 'select', iconNames)),
+          techs,
+          make('button', { type: 'button', className: 'plain', textContent: 'Add a technology', onclick: () => change(() => pillar.technologies.push({ name: '', status: 'goal', note: '' })) }));
+      }));
+    }
+
+    document.getElementById('add-pillar').onclick = () => change(() => pillars.push({ title: '', icon: 'spark', description: '', technologies: [] }));
+    undoButton.onclick = () => { pillars = JSON.parse(history.pop()); undoButton.disabled = !history.length; touched(); draw(); };
+
+    document.getElementById('copy').onclick = async () => {
+      if (pillars.some(p => !p.title.trim() || p.technologies.some(t => !t.name.trim()))) {
+        note.textContent = 'One heading or technology name is empty. Fill it in or delete it, then copy again.';
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(JSON.stringify({ pillars }, null, 2) + '\n');
+        changed = false;
+        note.textContent = 'Copied. Now do step 2.';
+      } catch { note.textContent = 'Your browser blocked copying. Click the button again and allow it.'; }
+    };
+    addEventListener('beforeunload', (event) => { if (changed) event.preventDefault(); });
+
+    fetch('/pillars.json', { cache: 'no-store' }).then(r => r.json()).then(data => { pillars = data.pillars; draw(); })
+      .catch(() => { note.textContent = 'Your pillars could not be loaded. Please refresh the page.'; });
+  </script>
+</body>
+</html>

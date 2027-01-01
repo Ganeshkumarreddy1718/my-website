@@ -1,0 +1,12 @@
+{
+  // Tells Cloudflare how to publish this website.
+  "name": "my-website",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+  "assets": { "directory": "." },
+  // Lets the contact form send email. The address it goes to is kept as a secret in Cloudflare.
+  "send_email": [{ "name": "EMAIL" }],
+  // At most 3 messages a minute from one visitor
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }]
+}
