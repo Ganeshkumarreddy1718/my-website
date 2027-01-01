@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ganesh | Professional websites, Bangalore</title>
-  <meta name="description" content="Ganesh designs and builds professional websites in Bangalore for people and small businesses.">
+  <title>Ganesh | AI &amp; ML student who builds websites</title>
+  <meta name="description" content="Ganesh is a first-year AI and ML engineering student in Bangalore who designs and builds websites with AI tools.">
   <meta name="theme-color" content="#1c2a56">
 
   <!-- What people see when your link is shared in a chat or on social media -->
-  <meta property="og:title" content="Ganesh | Professional websites, Bangalore">
-  <meta property="og:description" content="I design and build professional websites for people and small businesses.">
+  <meta property="og:title" content="Ganesh | AI &amp; ML student who builds websites">
+  <meta property="og:description" content="First-year AI &amp; ML engineering student in Bangalore. I design and build websites with AI tools.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://13062009.xyz/">
   <link rel="canonical" href="https://13062009.xyz/">
@@ -20,283 +20,111 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=Mr+Dafoe&family=Nanum+Pen+Script&family=Sofia+Sans+Extra+Condensed:wght@300..900&display=swap">
+  <!-- Headings: Sofia Sans Extra Condensed. Body: Crimson Pro. Logo only: Mr Dafoe. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..700;1,400..700&family=Mr+Dafoe&family=Sofia+Sans+Extra+Condensed:wght@300..900&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- TOP: the giant name, with a sample website standing in front of it -->
-  <div class="hero">
-    <svg class="ribbon" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <!-- MENU: stays at the top while people scroll -->
+  <header class="top" id="top-bar">
+    <div class="wrap top-row">
+      <a class="mark" href="#main" aria-label="Ganesh Reddy, top of page">GR</a>
+      <nav id="menu" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button sky resume" href="Ganesh-Reddy-Resume.pdf" download>Resume</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <svg class="ribbon" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path d="M-60 640C260 470 560 150 760-60M-40 760C300 520 700 190 960 220C1180 250 1190 520 1010 760" fill="none" stroke="currentColor" stroke-width="34"/>
     </svg>
-
-    <!-- MENU: stays at the top while people scroll -->
-    <header class="top" id="top-bar">
-      <div class="top-row">
-        <a class="mark" href="#main" aria-label="Ganesh Reddy, top of page">GR</a>
-        <nav id="menu" aria-label="Main">
-          <a href="#about">About</a>
-          <a href="#pillars">Pillars</a>
-          <a href="#journey">Learning Journey</a>
-          <a href="#projects">Projects</a>
-          <a href="#demo-title">Demo</a>
-          <a href="#services">Services</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a class="button sky resume" href="Ganesh-Reddy-Resume.pdf" download>Resume</a>
-        <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-      </div>
-    </header>
-
-    <main id="main" class="hero-main">
-      <h1 class="giant">Ganesh</h1>
-
-      <div class="devices" aria-hidden="true">
-        <div class="laptop">
-          <div class="screen club-page">
-            <svg class="mat" viewBox="0 0 1300 820" preserveAspectRatio="xMidYMid slice"><use href="#mat-lines"/></svg>
-            <p class="club-name">Garden City Raiders</p>
-            <p class="club-title">Hold your breath.</p>
-            <p class="club-row"><span>Open trials, every Saturday.</span><b>Join a trial</b></p>
-          </div>
-          <div class="base"></div>
-        </div>
-        <div class="phone">
-          <div class="screen club-page">
-            <svg class="mat" viewBox="0 0 1300 820" preserveAspectRatio="xMidYMid slice"><use href="#mat-lines"/></svg>
-            <p class="club-name">Garden City Raiders</p>
-            <p class="club-title">Hold your breath.</p>
-            <p class="club-row"><span>Open trials, every Saturday.</span><b>Join a trial</b></p>
+      <div class="wrap hero-grid">
+        <h1 class="giant">Ganesh</h1>
+        <div class="hero-text">
+          <p class="headline">I design and build websites with AI tools</p>
+          <p class="who">First-year AI &amp; ML engineering student in Bangalore</p>
+          <div class="actions">
+            <a class="button gold" href="#projects">See my work</a>
+            <a class="button line" href="#contact">Contact me</a>
           </div>
         </div>
-      </div>
-
-      <div class="hero-text wrap">
-        <p class="intro">I design and build<br> <em>professional websites</em>.<br> Student at ISBR College of<br> Engineering and Technology,<br> Bangalore.</p>
-        <div class="offer">
-          <p>Your website <em>could be next</em></p>
-          <a class="button gold" href="mailto:contact@13062009.xyz?subject=I%20need%20a%20website">Email me</a>
+        <!-- Screenshots of this website on a laptop and a phone -->
+        <div class="devices" aria-hidden="true">
+          <div class="laptop"><img src="shot-laptop.jpg" width="1200" height="750" alt=""><div class="base"></div></div>
+          <img class="phone" src="shot-phone.jpg" width="390" height="800" alt="">
         </div>
       </div>
-    </main>
-  </div>
+    </section>
 
-  <!-- CONTACT FORM: sends the message to you by email (see worker.js) -->
-  <section class="wrap pair write">
-    <div>
-      <p class="script" aria-hidden="true">websites</p>
-      <h2>Good work deserves <b>a website that looks like it</b></h2>
-    </div>
-    <div>
-      <h3>Tell me what you need</h3>
-      <p>I make websites for people and small businesses. Fill this in and your message comes straight to my inbox.</p>
-      <form class="card" id="email-form" action="mailto:contact@13062009.xyz" method="post" enctype="text/plain">
-        <label><span>Your name</span><input name="name" autocomplete="name" maxlength="100" required></label>
-        <label><span>Your email</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
-        <label><span>Your message</span><textarea name="message" rows="3" maxlength="5000" required></textarea></label>
-        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="button blue" type="submit">Send message</button>
-        <p class="form-note" role="status"></p>
-      </form>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="wrap about">
-    <h2 class="big">I look at a website the way <b>a <span class="marked">marketer<svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 19C90 7 190 3 296 7C220 9 170 13 140 22C190 17 240 16 284 18"/></svg></span> does</b></h2>
-    <div class="about-text">
-      <div>
-        <p class="lead">I’m from Bangalore, I study at ISBR College of Engineering and Technology, and I work in marketing. So I care about how a website looks, and about <b>what it does for the person paying for it</b>.</p>
-        <a class="button sky" href="https://www.linkedin.com/in/ganesh-reddy-00847a423/">Connect on LinkedIn</a>
-      </div>
-      <div>
-        <img class="portrait" src="ganesh.jpg" width="900" height="900" loading="lazy" alt="Ganesh, wearing a navy jacket and a white shirt">
-        <p>Away from the screen, I like <em>cricket, kabaddi, travel</em> and <em>cooking</em>.</p>
-      </div>
-    </div>
-
-    <div class="tiles">
-      <figure>
-        <svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A cricket ground seen from above">
-          <rect width="300" height="360" fill="#1f6b4a"/>
-          <path d="M0 0H50V360H0ZM100 0H150V360H100ZM200 0H250V360H200Z" fill="#257a55"/>
-          <ellipse cx="150" cy="180" rx="134" ry="164" fill="none" stroke="#fff" stroke-width="3"/>
-          <rect x="78" y="82" width="144" height="196" rx="72" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 8"/>
-          <rect x="132" y="120" width="36" height="120" fill="#d9bd86"/>
-          <path d="M126 134H174M126 226H174M143 126H157M143 234H157" stroke="#fff" stroke-width="3"/>
-          <circle cx="214" cy="118" r="7" fill="#c8202f"/>
-        </svg>
-        <figcaption>Cricket</figcaption>
-      </figure>
-      <figure class="tall">
-        <svg viewBox="0 0 440 480" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Lines of a kabaddi mat seen from above">
-          <rect width="440" height="480" fill="#cc3d0c"/>
-          <rect x="40" y="36" width="360" height="408" fill="#dd5420"/>
-          <g fill="none" stroke="#fff4e6" stroke-width="5"><path d="M40 36H400V444H40ZM40 240H400M84 36V444M356 36V444M84 130H356M84 350H356"/><path d="M84 96H356M84 384H356" stroke-dasharray="14 10"/></g>
-          <g fill="#1c2a56"><circle cx="128" cy="92" r="15"/><circle cx="176" cy="68" r="15"/><circle cx="220" cy="60" r="15"/><circle cx="264" cy="68" r="15"/><circle cx="312" cy="92" r="15"/></g>
-          <path d="M220 300C222 250 190 220 202 170" fill="none" stroke="#fff4e6" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round"/>
-          <circle cx="220" cy="306" r="17" fill="#edc035"/>
-        </svg>
-        <figcaption>Kabaddi</figcaption>
-      </figure>
-      <figure>
-        <svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A route drawn on a map">
-          <rect width="400" height="360" fill="#9fdcff"/>
-          <path d="M-20 260C60 190 120 250 190 190S300 60 420 90V-20H-20Z" fill="#f2ead8"/>
-          <path d="M-20 210C70 150 120 200 180 140S300 20 420 40" fill="none" stroke="#dccfae" stroke-width="3"/>
-          <path d="M-20 160C60 110 110 140 170 90S270 0 420-10" fill="none" stroke="#dccfae" stroke-width="3"/>
-          <path d="M92 168C140 60 190 150 224 108S284 250 300 262" fill="none" stroke="#1c2a56" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
-          <circle cx="92" cy="168" r="10" fill="#1c2a56"/>
-          <path d="M300 262C274 228 268 214 268 198A32 32 0 0 1 332 198C332 214 326 228 300 262Z" fill="#cc3d0c"/><circle cx="300" cy="197" r="11" fill="#fff"/>
-        </svg>
-        <figcaption>Travel</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- MY DOMAIN PILLARS: the words are in pillars.json. Change them with the admin page. -->
-  <section id="pillars" class="pillars" aria-labelledby="pillars-title">
-    <div class="wrap">
-      <div class="pillars-head">
-        <h2 id="pillars-title" class="big">My domain <b>pillars</b></h2>
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="wrap about">
         <div>
-          <p>I’m a first-year AI &amp; ML engineering student. These are the five areas I’m building my skills in, and where I’ve got to in each.</p>
-          <ul class="legend">
-            <li class="skill">Existing skill</li>
-            <li class="learning">Learning now</li>
-            <li class="goal">Future goal</li>
-          </ul>
+          <h2>An AI &amp; ML student <b>who builds websites</b></h2>
+          <p class="lead">I’m from Bangalore, and I’m in my first year at ISBR College of Engineering and Technology, studying AI and machine learning.</p>
+          <p>I’m interested in marketing too, so I care about what a website does for people as well as how it looks. Away from the screen, I like cricket, kabaddi, travel and cooking.</p>
+          <a class="button sky" href="https://www.linkedin.com/in/ganesh-reddy-00847a423/">Connect on LinkedIn</a>
+        </div>
+        <img class="portrait" src="ganesh.jpg" width="900" height="900" alt="Ganesh, wearing a navy jacket and a white shirt">
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section paper">
+      <div class="wrap">
+        <h2>My <b>projects</b></h2>
+
+        <article class="project">
+          <img src="shot-laptop.jpg" width="1200" height="750" loading="lazy" alt="The top of this website on a laptop">
+          <div>
+            <p class="tag">In progress</p>
+            <h3>This website</h3>
+            <p>My portfolio, and the first website I’ve built. I planned it, chose the design and published it, using AI tools to produce the code.</p>
+            <ul class="facts">
+              <li>Fits phones, tablets and computers</li>
+              <li>Has its own domain and email address</li>
+              <li>Includes a contact form</li>
+            </ul>
+            <a href="https://github.com/Ganeshkumarreddy1718/my-website">See the code on GitHub</a>
+          </div>
+        </article>
+
+        <!-- TWO EMPTY SLOTS. To use one, replace everything between <article> and </article>:
+             change the heading and the sentence, and add a link like this:
+             <a href="https://your-link-here">See the project</a>
+             Then change class="slot" to class="slot filled". -->
+        <div class="slots">
+          <article class="slot">
+            <h3>Project coming soon</h3>
+            <p>This space is for my next project.</p>
+          </article>
+          <article class="slot">
+            <h3>Project coming soon</h3>
+            <p>This space is for the one after that.</p>
+          </article>
         </div>
       </div>
-      <div class="pillar-grid" id="pillar-grid"></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- MY LEARNING JOURNEY: the milestones are listed in the script just below -->
-  <section id="journey" class="journey" aria-labelledby="journey-title">
-    <div class="wrap">
-      <h2 id="journey-title" class="big">My learning <b>journey</b></h2>
-      <p class="journey-sub">From a curious beginner to a future engineer — one milestone at a time.</p>
-      <div class="timeline" id="timeline">
-        <div class="track" aria-hidden="true"><div class="fill"></div></div>
-        <ol id="milestones"></ol>
-      </div>
-    </div>
-  </section>
-
-  <script>
-    /* EDIT YOUR MILESTONES HERE.
-       To add one: copy a block from { to }, paste it where you want it, and change the words.
-       status:  "completed", "current" or "upcoming"
-       icon:    "cap", "code", "cube", "globe", "terminal", "network", "trophy" or "briefcase"
-       topics:  short labels shown when the card is opened. Use [] for none. */
-    const milestones = [
-      {
-        title: "2026 – Beginning My Engineering Journey",
-        status: "completed",
-        icon: "cap",
-        summary: "Started engineering at ISBR College of Engineering and Technology.",
-        details: "This is where the journey begins. Everything below builds on it.",
-        topics: []
-      },
-      {
-        title: "C Programming",
-        status: "current",
-        icon: "code",
-        summary: "Learning the building blocks of programming.",
-        details: "What I’m working through:",
-        topics: ["Variables", "Loops", "Arrays", "Functions", "Pointers"]
-      },
-      {
-        title: "Engineering Design",
-        status: "current",
-        icon: "cube",
-        summary: "Exploring how engineers draw and model ideas.",
-        details: "What I’m exploring:",
-        topics: ["Solid Edge", "Engineering drawing", "3D modelling"]
-      },
-      {
-        title: "Web Development",
-        status: "current",
-        icon: "globe",
-        summary: "Building my first personal portfolio website.",
-        details: "It’s the website you’re on now. I’m building it with help from AI coding tools.",
-        topics: ["HTML", "CSS", "GitHub", "AI-assisted coding"]
-      },
-      {
-        title: "Python Programming",
-        status: "upcoming",
-        icon: "terminal",
-        summary: "My next learning goal.",
-        details: "I haven’t started this yet. It’s the next language I want to learn.",
-        topics: ["Python"]
-      },
-      {
-        title: "Artificial Intelligence & Machine Learning",
-        status: "upcoming",
-        icon: "network",
-        summary: "A future learning goal.",
-        details: "I haven’t started this yet. What I want to explore:",
-        topics: ["Machine learning", "AI tools"]
-      },
-      {
-        title: "Projects & Hackathons",
-        status: "upcoming",
-        icon: "trophy",
-        summary: "Future practical learning experiences.",
-        details: "What I want to take part in:",
-        topics: ["Hackathons", "Real-world projects", "Open-source contributions"]
-      },
-      {
-        title: "Internships & Career Development",
-        status: "upcoming",
-        icon: "briefcase",
-        summary: "Future milestones.",
-        details: "Nothing to show here yet. I’ll add each step when it happens.",
-        topics: []
-      }
-    ];
-  </script>
-
-  <!-- PROJECTS AND HACKATHONS: copy an <article> to add a new one -->
-  <section id="projects" class="wrap projects" aria-labelledby="projects-title">
-    <h2 id="projects-title" class="big">Projects <b>&amp; hackathons</b></h2>
-    <div class="project-grid">
-      <article class="project rise">
-        <div class="shot shot-site" aria-hidden="true"><span>Ganesh</span></div>
-        <p class="tag learning">In progress</p>
-        <h3>This website</h3>
-        <p>My personal portfolio, with its own domain, a contact form and an admin page. I’m building it with help from AI coding tools.</p>
-        <a href="https://github.com/Ganeshkumarreddy1718/my-website">See the code on GitHub</a>
-      </article>
-      <article class="project rise">
-        <div class="shot club-page" aria-hidden="true">
-          <svg class="mat" viewBox="0 0 1300 820" preserveAspectRatio="xMidYMid slice"><use href="#mat-lines"/></svg>
-          <p class="club-name">Garden City Raiders</p>
-          <p class="club-title">Hold your breath.</p>
-          <p class="club-row"><span>Open trials, every Saturday.</span><b>Join a trial</b></p>
+    <!-- DEMO: drag the handle to compare the code with the finished design -->
+    <section id="demo-section" class="section">
+      <div class="wrap">
+        <div class="head">
+          <h2>From code to <b>finished page</b></h2>
+          <p>Drag the handle. On the left is code made with AI tools. On the right is what visitors see.</p>
         </div>
-        <p class="tag sample">Design sample</p>
-        <h3>Kabaddi club home page</h3>
-        <p>A practice design for an imaginary club. It wasn’t made for a client.</p>
-        <a href="#demo-title">Try the demo</a>
-      </article>
-      <article class="project empty rise">
-        <div class="shot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3c0 4 1 6 4 6M17 5h4c0 4-1 6-4 6M12 15v5M8 21h8"/></svg></div>
-        <p class="tag goal">Future goal</p>
-        <h3>My first hackathon</h3>
-        <p>I haven’t taken part in one yet. When I do, what I made will be shown here.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- DEMO: drag the handle to compare the code with the finished design -->
-  <section class="demo-section" aria-labelledby="demo-title">
-    <p class="kicker"><b>See how it works</b> drag the handle</p>
-    <h2 id="demo-title">From code <em>to</em> finished page</h2>
-
     <div class="demo" id="demo">
       <div class="code" aria-hidden="true">
 <pre><i>&lt;!-- A kabaddi club’s home page --&gt;</i>
@@ -330,23 +158,30 @@
       <input type="range" min="0" max="100" value="38" id="slider" aria-label="Slide between the code and the finished design">
       <span class="handle" aria-hidden="true"></span>
     </div>
-
-    <div class="demo-note">
-      <p><b>The left side is what I write. The right side is what your visitors see.</b><br> This is a sample design for an imaginary kabaddi club.</p>
-      <a class="button gold" href="#contact">Get yours built</a>
-    </div>
-  </section>
-
-  <!-- SERVICES: change these to match what you want to offer -->
-  <section id="services" class="night">
-    <div class="wrap pair">
-      <p class="stack" aria-hidden="true">What<br> I build <span class="script">for you</span></p>
-      <div>
-        <h2><b>One person to talk to,</b> from the first email to the finished website</h2>
-        <p>I design the page and I write the code. You tell me what the website has to do, and I build it around that.</p>
+        <p class="demo-note">A sample design for an imaginary kabaddi club, made for practice.</p>
       </div>
-    </div>
-    <ul class="wrap posters">
+    </section>
+
+    <!-- SKILLS: the words are in pillars.json -->
+    <section id="skills" class="section night">
+      <span id="pillars"></span><span id="journey"></span>
+      <div class="wrap">
+        <h2>My <b>skills</b></h2>
+        <h3 class="group now">Learning now</h3>
+        <ul class="cards" id="skills-now"></ul>
+        <h3 class="group next">Next</h3>
+        <ul class="cards small-cards" id="skills-next"></ul>
+      </div>
+    </section>
+
+    <!-- SERVICES: change these to match what you want to offer -->
+    <section id="services" class="section paper">
+      <div class="wrap">
+        <div class="head">
+          <h2>Websites I can <b>build for you</b></h2>
+          <p>You tell me what the website has to do. I plan the design and build it with AI tools, and you talk to me directly from start to finish.</p>
+        </div>
+    <ul class="posters">
       <li class="p1">
         <svg viewBox="0 0 300 240" aria-hidden="true"><circle cx="150" cy="84" r="40"/><path d="M84 146H216M104 168H196"/><rect x="84" y="190" width="60" height="24" rx="12"/><rect x="156" y="190" width="60" height="24" rx="12"/></svg>
         <h3>Personal websites</h3>
@@ -363,46 +198,34 @@
         <p>One page for a launch, an event or an advert, with one clear thing to do.</p>
       </li>
     </ul>
-  </section>
-
-  <!-- THIS SITE: every line here is true of this website -->
-  <section class="bright">
-    <div class="wrap pair">
-      <div>
-        <p class="script" aria-hidden="true">you’re looking at</p>
-        <p class="first">My first</p>
-        <h2>This website is <b>the first one I’ve built</b></h2>
-        <p>Every part of it is open for you to check, including the code it’s made from.</p>
-        <a class="button dark" href="https://github.com/Ganeshkumarreddy1718/my-website">Read the code on GitHub</a>
       </div>
-      <dl>
-        <div><dt>Any screen</dt><dd>Fits phones, tablets and computers</dd></div>
-        <div><dt>Open code</dt><dd>Every file is there for you to read</dd></div>
-        <div><dt>Own domain</dt><dd>With an email address to match</dd></div>
-        <div><dt>HTTPS</dt><dd>Every visit is encrypted</dd></div>
-      </dl>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="wrap pair contact">
-    <div>
-      <p class="script" aria-hidden="true">say hello</p>
-      <h2><b>Need a website?</b> Tell me what it’s for.</h2>
-      <p>Write to me at</p>
-      <a class="email" href="mailto:contact@13062009.xyz?subject=I%20need%20a%20website">contact@13062009.xyz</a>
-    </div>
-    <div class="card list">
-      <svg class="strokes" viewBox="0 0 220 110" aria-hidden="true"><path d="M5 6C60 50 130 84 214 104M54 12C90 50 130 74 176 90"/></svg>
-      <h3>Helpful things to include</h3>
-      <ul>
-        <li>What the website should do for you <span>Purpose</span></li>
-        <li>Who will be visiting it <span>People</span></li>
-        <li>Two or three websites you like <span>Style</span></li>
-        <li>When you’d like it to be live <span>Date</span></li>
-      </ul>
-    </div>
-  </section>
+    <!-- CONTACT: the form sends the message to you by email (see worker.js) -->
+    <section id="contact" class="section bright">
+      <div class="wrap contact">
+        <div>
+          <h2>Say hello, <b>or ask about a website</b></h2>
+          <p>Send me a message here, or email me at</p>
+          <a class="email" href="mailto:contact@13062009.xyz">contact@13062009.xyz</a>
+          <p class="hint-title">If it’s about a website, tell me:</p>
+          <ul class="hints">
+            <li>what it should do for you</li>
+            <li>who will visit it</li>
+            <li>when you’d like it to be live</li>
+          </ul>
+        </div>
+      <form class="card" id="email-form" action="mailto:contact@13062009.xyz" method="post" enctype="text/plain">
+        <label><span>Your name</span><input name="name" autocomplete="name" maxlength="100" required></label>
+        <label><span>Your email</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+        <label><span>Your message</span><textarea name="message" rows="3" maxlength="5000" required></textarea></label>
+        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="button blue" type="submit">Send message</button>
+        <p class="form-note" role="status"></p>
+      </form>
+      </div>
+    </section>
+  </main>
 
   <footer class="night">
     <div class="wrap social">
@@ -412,10 +235,8 @@
     </div>
     <nav class="wrap foot-nav" aria-label="Footer">
       <a href="#about">About</a>
-      <a href="#pillars">Pillars</a>
-      <a href="#journey">Learning Journey</a>
       <a href="#projects">Projects</a>
-      <a href="#demo-title">Demo</a>
+      <a href="#skills">Skills</a>
       <a href="#services">Services</a>
       <a href="#contact">Contact</a>
       <a href="Ganesh-Reddy-Resume.pdf" download>Resume</a>
@@ -423,9 +244,8 @@
     <div class="wrap small">
       <span class="mark" aria-hidden="true">GR</span>
       <p>Ganesh, Bangalore, India</p>
-      <p class="made">Designed and built by Ganesh</p>
+      <p class="made">Designed by Ganesh and built with AI tools</p>
     </div>
-    <p class="giant" aria-hidden="true">Ganesh</p>
   </footer>
 
   <script>
@@ -485,7 +305,7 @@
     addEventListener('scroll', solidBar, { passive: true });
     solidBar();
 
-    // LEARNING JOURNEY: builds the timeline from the milestones list above
+    // SKILLS: reads pillars.json and sorts everything into "Learning now" and "Next"
     const icons = {
       cap: '<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/>',
       code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
@@ -498,90 +318,26 @@
       trophy: '<path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3c0 4 1 6 4 6M17 5h4c0 4-1 6-4 6M12 15v5M8 21h8"/>',
       briefcase: '<rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V4h8v3M2 13h20M12 12v3"/>'
     };
-    const statusNames = { completed: 'Completed', current: 'Currently Learning', upcoming: 'Upcoming' };
-    const timeline = document.getElementById('timeline');
-    const list = document.getElementById('milestones');
-
-    list.innerHTML = milestones.map((m, i) => `
-      <li class="stop ${m.status}">
-        <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24">${icons[m.icon] || icons.code}</svg></span>
-        <div class="stop-card">
-          <p class="status">${statusNames[m.status]}</p>
-          <h3><button type="button" aria-expanded="false" aria-controls="stop-${i}">${m.title}</button></h3>
-          <p>${m.summary}</p>
-          <div class="more" id="stop-${i}"><div>
-            <p>${m.details}</p>
-            ${m.topics.length ? `<ul>${m.topics.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
-          </div></div>
-        </div>
-      </li>`).join('');
-
-    // Opens and closes a card
-    list.addEventListener('click', (event) => {
-      const button = event.target.closest('button');
-      if (!button) return;
-      const open = button.getAttribute('aria-expanded') !== 'true';
-      button.setAttribute('aria-expanded', open);
-      button.closest('.stop').classList.toggle('open', open);
-    });
-
-    // Fills the glowing line as the visitor scrolls, and lights each milestone it reaches
-    const stops = [...list.children];
-    let waiting = false;
-    const fillLine = () => {
-      waiting = false;
-      const box = timeline.getBoundingClientRect();
-      const reached = Math.min(Math.max(innerHeight * 0.62 - box.top, 0), box.height);
-      timeline.style.setProperty('--reached', reached + 'px');
-      stops.forEach(stop => stop.classList.toggle('lit', reached > 0 && stop.offsetTop + 28 <= reached));
-    };
-    const askFill = () => { if (!waiting) { waiting = true; requestAnimationFrame(fillLine); } };
-    addEventListener('scroll', askFill, { passive: true });
-    new ResizeObserver(askFill).observe(timeline);
-    addEventListener('resize', askFill);
-
-    // Slides each card in the first time it comes into view
-    const watcher = new IntersectionObserver((entries) => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('seen'); watcher.unobserve(entry.target); }
-    }), { rootMargin: '0px 0px -12% 0px' });
-    stops.forEach(stop => watcher.observe(stop));
-    document.querySelectorAll('.rise').forEach(item => watcher.observe(item));
-
-    // DOMAIN PILLARS: reads pillars.json and builds the cards
-    const levelNames = { skill: 'Existing skill', learning: 'Learning now', goal: 'Future goal' };
     const safe = (text) => String(text ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-    const grid = document.getElementById('pillar-grid');
+    const nowList = document.getElementById('skills-now');
+    const nextList = document.getElementById('skills-next');
 
     fetch('pillars.json', { cache: 'no-cache' }).then(answer => answer.json()).then(({ pillars }) => {
-      const order = ['skill', 'learning', 'goal'];
-      grid.innerHTML = pillars.map((p, i) => {
-        const tech = p.technologies.filter(t => levelNames[t.status])
-          .sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
-        return `
-        <article class="pillar rise">
-          <div class="pillar-top"><span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icons[p.icon] || icons.code}</svg></span><p>Pillar ${i + 1}</p></div>
-          <h3><button type="button" aria-expanded="false" aria-controls="pillar-${i}">${safe(p.title)}</button></h3>
-          <p>${safe(p.description)}</p>
-          <ul class="chips">${tech.map(t => `<li class="${t.status}">${safe(t.name)}<span class="hidden-text">, ${levelNames[t.status]}</span></li>`).join('')}</ul>
-          <div class="pillar-more" id="pillar-${i}"><div>
-            ${order.map(level => {
-              const group = tech.filter(t => t.status === level);
-              return group.length ? `<h4 class="${level}">${levelNames[level]}</h4><ul>${group.map(t => `<li><b>${safe(t.name)}</b>${t.note ? ` ${safe(t.note)}` : ''}</li>`).join('')}</ul>` : '';
-            }).join('')}
-          </div></div>
-          <span class="pillar-hint" aria-hidden="true"></span>
-        </article>`;
-      }).join('');
-      grid.querySelectorAll('.rise').forEach(item => watcher.observe(item));
-      if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
-    }).catch(() => { grid.innerHTML = '<p>This section could not load. Please refresh the page.</p>'; });
-
-    grid.addEventListener('click', (event) => {
-      const button = event.target.closest('button');
-      if (!button) return;
-      const open = button.getAttribute('aria-expanded') !== 'true';
-      button.setAttribute('aria-expanded', open);
-      button.closest('.pillar').classList.toggle('open', open);
+      const all = pillars.flatMap(p => p.technologies.map(t => ({ ...t, area: p.title, icon: p.icon })));
+      const card = (t) => `
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">${icons[t.icon] || icons.code}</svg>
+          <h4>${safe(t.name)}</h4>
+          ${t.note ? `<p>${safe(t.note)}</p>` : ''}
+          <p class="area">${safe(t.area)}</p>
+        </li>`;
+      nowList.innerHTML = all.filter(t => t.status !== 'goal').map(card).join('');
+      nextList.innerHTML = all.filter(t => t.status === 'goal').map(card).join('');
+    }).catch(() => {
+      nowList.innerHTML = '<li><p>My skills could not load. Please refresh the page.</p></li>';
+    }).finally(() => {
+      // If the page was opened from a link like /#contact, go there again now everything has its final size
+      if (location.hash) document.fonts.ready.then(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
     });
   </script>
 </body>

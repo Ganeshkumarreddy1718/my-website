@@ -20,7 +20,7 @@
     .box { margin-top: 1.25rem; padding: 1.5rem; border: 0; border-radius: 1rem; background: white; box-shadow: 0 2px 10px rgb(28 42 86 / 0.08); }
     label { display: block; color: #4a5470; font: 600 1.15rem/1.3 var(--tall); text-transform: uppercase; }
     input, textarea, select { display: block; width: 100%; margin-top: 0.2rem; padding: 0.55rem 0.7rem; border: 1px solid #9aa5bf; border-radius: 0.4rem; background: white; color: var(--ink); font: 450 1.2rem/1.3 var(--book); text-transform: none; }
-    .top-fields { display: grid; grid-template-columns: 2fr 3fr; gap: 1rem; margin-top: 1rem; }
+    .top-fields { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; margin-top: 1rem; }
     .tech { display: grid; grid-template-columns: 3fr 2fr 4fr auto; align-items: end; gap: 0.75rem; padding-block: 0.9rem; border-top: 1px solid var(--line); }
     .tech:first-child { margin-top: 1.25rem; }
     .box-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -37,7 +37,7 @@
 </head>
 <body>
   <header class="bar">
-    <div class="wrap"><h1>Admin: Domain Pillars</h1><a href="/#pillars">View my website</a></div>
+    <div class="wrap"><h1>Admin: Domain Pillars</h1><a href="/#skills">View my website</a></div>
   </header>
   <main class="wrap">
     <p>Change anything below. Your website stays the same until you finish the steps under “Save to my website”.</p>
@@ -60,7 +60,7 @@
   </main>
 
   <script>
-    const levels = { skill: 'Existing skill', learning: 'Learning now', goal: 'Future goal' };
+    const levels = { learning: 'Learning now', goal: 'Next' };
     const iconNames = { network: 'AI network', code: 'Code', cube: 'Cube', chart: 'Chart', spark: 'Spark', globe: 'Globe', terminal: 'Terminal', trophy: 'Trophy', cap: 'Graduation cap', briefcase: 'Briefcase' };
     const editor = document.getElementById('editor');
     const note = document.getElementById('note');
@@ -97,14 +97,13 @@
             make('button', { type: 'button', className: 'plain delete', textContent: 'Delete pillar', onclick: () => change(() => pillars.splice(i, 1)) })),
           make('div', { className: 'top-fields' },
             field('Heading', pillar, 'title'),
-            field('Description', pillar, 'description'),
             field('Icon', pillar, 'icon', 'select', iconNames)),
           techs,
           make('button', { type: 'button', className: 'plain', textContent: 'Add a technology', onclick: () => change(() => pillar.technologies.push({ name: '', status: 'goal', note: '' })) }));
       }));
     }
 
-    document.getElementById('add-pillar').onclick = () => change(() => pillars.push({ title: '', icon: 'spark', description: '', technologies: [] }));
+    document.getElementById('add-pillar').onclick = () => change(() => pillars.push({ title: '', icon: 'spark', technologies: [] }));
     undoButton.onclick = () => { pillars = JSON.parse(history.pop()); undoButton.disabled = !history.length; touched(); draw(); };
 
     document.getElementById('copy').onclick = async () => {
